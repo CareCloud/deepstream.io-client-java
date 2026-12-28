@@ -370,9 +370,10 @@ class Connection implements IConnection {
             throw new URISyntaxException(url, "HTTP/HTTPS is not supported, please use ws or wss instead");
         }
         if (url.startsWith("//")) {
-            url = "ws:" + url;
+            url = "wss:" + url;
         } else if (!url.startsWith("ws:") && !url.startsWith("wss:")) {
-            url = "ws://" + url;
+            // No scheme given: default to the encrypted one
+            url = "wss://" + url;
         }
         URI uri = new URI(url);
         if (uri.getPath().isEmpty()) {

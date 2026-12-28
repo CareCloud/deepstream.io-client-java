@@ -307,7 +307,7 @@ public class DeepstreamClient extends DeepstreamClientAbstract {
      */
     public String getUid() {
         String date = Long.toString(new Date().getTime(), 36);
-        String random = Long.toString((long) (Math.random() * 100000000000000000L), 36);
+        String random = Long.toString(new java.security.SecureRandom().nextLong() & Long.MAX_VALUE, 36);
         return date + "-" + random;
     }
 
